@@ -6,11 +6,11 @@ export default async function handler(req, res) {
 
   const { email } = req.body;
 
-  const response = await fetch("https://YOUR_PROJECT_URL.supabase.co/rest/v1/subscribers", {
+  const response = await fetch("https://hubigcpxujjfejtzmnnw.supabase.co", {
     method: "POST",
     headers: {
-      apikey: "YOUR_ANON_KEY",
-      Authorization: `Bearer YOUR_ANON_KEY`,
+      apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1YmlnY3B4dWpqZmVqdHptbm53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY4MTM3MTAsImV4cCI6MjA3MjM4OTcxMH0.XsYp4L80Ucy5TV3k7dSVXk3SaQM1okKSnM5CIPQxqig",
+      Authorization: `Bearer ${process.env.SUPABASE_KEY}`,
       "Content-Type": "application/json",
       Prefer: "return=minimal"
     },
@@ -24,3 +24,4 @@ export default async function handler(req, res) {
     res.status(400).json({ success: false, error });
   }
 }
+
